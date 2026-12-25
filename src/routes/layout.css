@@ -1,162 +1,157 @@
-@import '@fontsource/space-mono/400.css';
-@import '@fontsource/space-mono/700.css';
-@import 'tailwindcss';
-@plugin '@tailwindcss/typography';
-
-@custom-variant dark (&:is(.dark *));
+@import '@fontsource-variable/newsreader/wght.css';
 
 :root {
-    --font-size: 16px;
-    --font-family: 'Space Mono', 'Courier New', 'Courier', monospace;
-    --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-    --font-weight-medium: 500;
-    --font-weight-normal: 400;
-
-    --background: #f5f6fa;
-    --foreground: #2c3e50;
-    --border: rgba(0, 0, 0, 0.1);
-
-    --gradient-start: #5b9cf5;
-    --gradient-mid: #a8c7fa;
-    --gradient-end: #ffd4b8;
-
-    --accent-blue: #5b8def;
-    --accent-purple: #a78bfa;
-    --text-primary: #333333;
-    --text-secondary: #4a4a4a;
-    --icon-muted: #546e7a;
+    color-scheme: light dark;
+    --background: #fbfaf7;
+    --text: #1a1a1a;
+    --muted: #67655f;
+    --link: #1f4e79;
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --border: oklch(0.269 0 0);
-
-    --gradient-start: #1a2742;
-    --gradient-mid: #2d3a5f;
-    --gradient-end: #3d2a52;
-
-    --accent-blue: #7da3f5;
-    --accent-purple: #b8a3ff;
-    --text-primary: #f5f5f5;
-    --text-secondary: #b0b0b0;
-    --icon-muted: #9ca3af;
-}
-
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-border: var(--border);
-}
-
-@layer base {
-    * {
-        @apply border-border;
-    }
-
-    body {
-        @apply bg-background text-foreground;
-        background: linear-gradient(
-            180deg,
-            var(--gradient-start) 0%,
-            var(--gradient-mid) 50%,
-            var(--gradient-end) 100%
-        );
-        min-height: 100vh;
-        font-family: var(--font-family);
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #161618;
+        --text: #dcdad5;
+        --muted: #9b9892;
+        --link: #93b8e0;
     }
 }
 
-@layer components {
-    .card-glass {
-        @apply rounded-3xl border border-white/50 bg-white/40 shadow-lg backdrop-blur-xl transition-all duration-300 hover:bg-white/50 hover:shadow-xl dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10;
-    }
-
-    .fade-in {
-        animation: fadeIn 0.8s ease-out forwards;
-    }
-
-    .reveal {
-        opacity: 0;
-        transform: translateY(20px);
-        transition:
-            opacity 0.6s ease-out,
-            transform 0.6s ease-out;
-    }
-
-    .reveal.revealed {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/**
- * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
- */
-@layer base {
-    :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
-        h1 {
-            font-size: var(--text-2xl);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.5;
-        }
-
-        h2 {
-            font-size: var(--text-xl);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.5;
-        }
-
-        h3 {
-            font-size: var(--text-lg);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.5;
-        }
-
-        h4 {
-            font-size: var(--text-base);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.5;
-        }
-
-        p {
-            font-size: var(--text-base);
-            font-weight: var(--font-weight-normal);
-            line-height: 1.5;
-        }
-
-        label {
-            font-size: var(--text-base);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.5;
-        }
-
-        button {
-            font-size: var(--text-base);
-            font-weight: var(--font-weight-medium);
-            line-height: 1.5;
-        }
-
-        input {
-            font-size: var(--text-base);
-            font-weight: var(--font-weight-normal);
-            line-height: 1.5;
-        }
-    }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Always the plain arrow, even over links and text. */
+    cursor: default !important;
 }
 
 html {
-    font-size: var(--font-size);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+nav,
+main {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+    padding-top: 2rem;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current='page'] {
+    color: var(--text);
+}
+
+nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+main {
+    padding-top: clamp(2.5rem, 8vh, 5rem);
+    padding-bottom: 4rem;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: inherit;
+    font-weight: 600;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+section {
+    margin-top: 3rem;
+}
+
+article + article {
+    margin-top: 1.5rem;
+}
+
+ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+}
+
+video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1rem;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+}
+
+.muted {
+    color: var(--muted);
 }

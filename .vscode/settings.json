@@ -1,7 +1,4 @@
 {
-    "files.associations": {
-        "*.css": "tailwindcss"
-    },
     "prettier.documentSelectors": ["**/*.svelte"],
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.insertSpaces": true,
