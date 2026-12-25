@@ -2,7 +2,7 @@
     import { base } from '$app/paths';
     import { roles } from './roles';
 
-    // Plays once, the first time half the video is visible.
+    // Starts the first time half the video is visible.
     function playInView(video: HTMLVideoElement) {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -10,13 +10,21 @@
             ([entry]) => {
                 if (!entry.isIntersecting) return;
                 observer.disconnect();
-                // Browsers may refuse autoplay; the controls still work.
-                video.play().catch(() => {});
+                // Browsers may refuse autoplay; the poster stays up.
+                if (!video.played.length) video.play().catch(() => {});
             },
             { threshold: 0.5 },
         );
         observer.observe(video);
         return () => observer.disconnect();
+    }
+
+    function togglePlay(event: MouseEvent) {
+        const video = (event.currentTarget as HTMLElement).querySelector(
+            'video',
+        )!;
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
     }
 </script>
 
@@ -47,18 +55,24 @@
                 Prediction market simulator powered by the Kalshi API. No
                 account. Your data lives in the browser.
             </p>
-            <video
-                {@attach playInView}
-                muted
-                src="{base}/paperpredict-demo.mp4"
-                poster="{base}/paperpredict-demo.jpg"
-                width="1600"
-                height="852"
-                controls
-                playsinline
-                preload="none"
-                aria-label="PaperPredict demo"
-            ></video>
+            <button
+                type="button"
+                class="video-toggle"
+                aria-label="Play or pause PaperPredict demo"
+                onclick={togglePlay}
+            >
+                <video
+                    {@attach playInView}
+                    muted
+                    loop
+                    src="{base}/paperpredict-demo.mp4"
+                    poster="{base}/paperpredict-demo.jpg"
+                    width="1600"
+                    height="852"
+                    playsinline
+                    preload="none"
+                ></video>
+            </button>
         </article>
     </section>
 
